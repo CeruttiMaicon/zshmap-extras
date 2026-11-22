@@ -64,7 +64,8 @@ alias LandingPageFront="clone_repo ~/Projects/LandingPage-FrontEnd-VoleiClub git
 alias MarketingHubPlugin="clone_repo ~/Projects/zap-sender-plugin git@github.com:Zoren-Software/zap-sender-plugin.git && cd ~/Projects/zap-sender-plugin"
 alias MarketingHubBack="clone_repo ~/Projects/zap-sender-back git@github.com:Zoren-Software/zap-sender-back.git && cd ~/Projects/zap-sender-back"
 alias CettiBack="clone_repo ~/Projects/cetti-back git@github.com:Zoren-Software/cetti-back.git && cd ~/Projects/cetti-back"
-alias CettiFront="clone_repo ~/Projects/cetti git@github.com:Zoren-Software/cetti.git && cd ~/Projects/cetti"
+alias CettiFront="clone_repo ~/Projects/cetti-front git@github.com:Zoren-Software/cetti-front.git && cd ~/Projects/cetti-front"
+alias CettiMockup="clone_repo ~/Projects/cetti git@github.com:Zoren-Software/cetti.git && cd ~/Projects/cetti"
 
 # Workspaces (~/Workspaces/*.code-workspace)
 # Os .code-workspace ficam versionados em zshmap-extras/workspaces/ (paths
