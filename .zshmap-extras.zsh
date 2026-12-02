@@ -66,6 +66,7 @@ alias MarketingHubBack="clone_repo ~/Projects/zap-sender-back git@github.com:Zor
 alias CettiBack="clone_repo ~/Projects/cetti-back git@github.com:Zoren-Software/cetti-back.git && cd ~/Projects/cetti-back"
 alias CettiFront="clone_repo ~/Projects/cetti-front git@github.com:Zoren-Software/cetti-front.git && cd ~/Projects/cetti-front"
 alias CettiMockup="clone_repo ~/Projects/cetti git@github.com:Zoren-Software/cetti.git && cd ~/Projects/cetti"
+alias MultiplierIA="clone_repo ~/Projects/multiplier-ai-platform git@github.com:multiplierx/multiplier-ai-platform.git && cd ~/Projects/multiplier-ai-platform"
 
 # Workspaces (~/Workspaces/*.code-workspace)
 # Os .code-workspace ficam versionados em zshmap-extras/workspaces/ (paths
