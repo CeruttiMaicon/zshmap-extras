@@ -11,7 +11,8 @@
 #
 # Variáveis opcionais:
 #   MERCURIO_HOST          nome do nó no Tailscale (padrão: mercurio)
-#   MERCURIO_USER          utilizador SSH no mercurio (padrão: maicon-dev)
+#   MERCURIO_USER          utilizador SSH no mercurio; se definido, não pergunta
+#                          (sem ele, pergunta sempre; Enter repete o último usado)
 #   MERCURIO_INTERVAL      segundos entre verificações (padrão: 10)
 #   MERCURIO_IGNORE_PORTS  portas a ignorar (padrão: "22 53 631")
 #   MERCURIO_IGNORE_PROCS  processos a ignorar, regex (padrão: "claude|orca-ide|ssh|sshd")
@@ -22,7 +23,8 @@
 set -uo pipefail
 
 host_name="${MERCURIO_HOST:-mercurio}"
-ssh_user="${MERCURIO_USER:-maicon-dev}"
+ssh_user="${MERCURIO_USER:-}"
+user_cache="${XDG_CACHE_HOME:-$HOME/.cache}/mercurio-tunnel.user"
 interval="${MERCURIO_INTERVAL:-10}"
 ignore_ports="${MERCURIO_IGNORE_PORTS:-22 53 631}"
 ignore_procs="${MERCURIO_IGNORE_PROCS:-claude|orca-ide|ssh|sshd}"
@@ -75,6 +77,16 @@ done < <(ss -Hltnp 2>/dev/null) | sort -n
 EOF
 
 die() { echo "❌ $*" >&2; exit 1; }
+
+ask_user() {
+    [[ -n $ssh_user ]] && return
+    local last="" answer
+    [[ -r $user_cache ]] && last=$(<"$user_cache")
+    read -r -p "👤 Utilizador SSH no $host_name${last:+ [$last]}: " answer </dev/tty || exit 1
+    ssh_user=${answer:-$last}
+    [[ -n $ssh_user ]] || die "indica o utilizador SSH"
+    mkdir -p "${user_cache%/*}" && printf '%s\n' "$ssh_user" >"$user_cache"
+}
 
 resolve_target() {
     local ip
@@ -179,6 +191,8 @@ cmd_up() {
 
 [[ $(hostname -s) == "$host_name" ]] && die "já estás no $host_name — corre isto no notebook."
 command -v ssh >/dev/null || die "ssh não encontrado"
+# O stop só fala com o socket local: não precisa de utilizador.
+[[ ${1:-up} == stop || ${1:-up} == down ]] || ask_user
 target=$(resolve_target)
 
 case "${1:-up}" in
