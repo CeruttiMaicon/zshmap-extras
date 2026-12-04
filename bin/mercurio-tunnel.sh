@@ -11,7 +11,7 @@
 #
 # Variáveis opcionais:
 #   MERCURIO_HOST          nome do nó no Tailscale (padrão: mercurio)
-#   MERCURIO_USER          utilizador SSH (padrão: o teu $USER)
+#   MERCURIO_USER          utilizador SSH no mercurio (padrão: maicon-dev)
 #   MERCURIO_INTERVAL      segundos entre verificações (padrão: 10)
 #   MERCURIO_IGNORE_PORTS  portas a ignorar (padrão: "22 53 631")
 #   MERCURIO_IGNORE_PROCS  processos a ignorar, regex (padrão: "claude|orca-ide|ssh|sshd")
@@ -22,7 +22,7 @@
 set -uo pipefail
 
 host_name="${MERCURIO_HOST:-mercurio}"
-ssh_user="${MERCURIO_USER:-$USER}"
+ssh_user="${MERCURIO_USER:-maicon-dev}"
 interval="${MERCURIO_INTERVAL:-10}"
 ignore_ports="${MERCURIO_IGNORE_PORTS:-22 53 631}"
 ignore_procs="${MERCURIO_IGNORE_PROCS:-claude|orca-ide|ssh|sshd}"
