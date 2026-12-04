@@ -512,6 +512,10 @@ alias v="nvim"
 # Laravel Sail
 alias sail='[ -f sail ] && bash sail || bash vendor/bin/sail'
 
+# Acesso remoto ao mercurio (Tailscale + túnel SSH): encaminha para o localhost
+# do notebook tudo o que está a correr lá. Uso: mercurio | mercurio ls | mercurio stop
+alias mercurio='bash "${ZSHMAP_EXTRAS_DIR:-$HOME/Projects/zshmap-extras}/bin/mercurio-tunnel.sh"'
+
 # PNPM
 alias p="pnpm"
 export PATH="$HOME/.local/share/pnpm:$PATH"
